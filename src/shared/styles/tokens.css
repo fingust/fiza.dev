@@ -52,8 +52,9 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Light theme */
-:root {
+/* Light theme (default) */
+:root,
+[data-theme='light'] {
   color-scheme: light;
   --color-bg: #f7f9fc;
   --color-surface: #ffffff;
@@ -81,4 +82,33 @@
   --shadow-sm: 0 1px 2px rgb(15 27 45 / 0.06), 0 1px 3px rgb(15 27 45 / 0.05);
   --shadow-md: 0 10px 30px -12px rgb(2 119 189 / 0.28), 0 4px 10px -6px rgb(15 27 45 / 0.08);
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--blue-700) 45%, transparent);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0a111d;
+  --color-surface: #101a2a;
+  --color-surface-muted: #152236;
+  --color-text: #e3eaf3;
+  --color-text-muted: #9aabc0;
+  --color-border: #1f2e45;
+
+  /* #0277BD is too dark on a dark background, so use a lighter step */
+  --color-primary: var(--blue-300);
+  --color-primary-hover: var(--blue-200);
+  --color-on-primary: #04121f;
+  --color-primary-soft: color-mix(in srgb, var(--blue-300) 12%, transparent);
+
+  --gradient-accent: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-300) 100%);
+  --gradient-text: linear-gradient(
+    120deg,
+    var(--blue-400) 0%,
+    var(--blue-300) 50%,
+    var(--blue-200) 100%
+  );
+  --glow: color-mix(in srgb, var(--blue-700) 30%, transparent);
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 12px 32px -12px rgb(41 182 246 / 0.25), 0 4px 12px -6px rgb(0 0 0 / 0.4);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--blue-300) 55%, transparent);
 }
