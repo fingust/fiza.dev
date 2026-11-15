@@ -1,3 +1,5 @@
+import '@/shared/styles/global.css';
+
 export function App() {
   return (
     <main>
