@@ -1,10 +1,11 @@
 import { fileURLToPath, URL } from 'node:url';
-import react from '@vitejs/plugin-react';
+import { reactRouter } from '@react-router/dev/vite';
 import { defineConfig } from 'vitest/config';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  // The React Router plugin doesn't run under Vitest; Vite handles JSX itself.
+  plugins: process.env.VITEST ? [] : [reactRouter()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

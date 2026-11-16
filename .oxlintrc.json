@@ -11,7 +11,21 @@
     "react/only-export-components": [
       "warn",
       {
-        "allowConstantExport": true
+        "allowConstantExport": true,
+        "allowExportNames": [
+          "meta",
+          "links",
+          "headers",
+          "loader",
+          "clientLoader",
+          "action",
+          "clientAction",
+          "ErrorBoundary",
+          "HydrateFallback",
+          "Layout",
+          "handle",
+          "shouldRevalidate"
+        ]
       }
     ],
     "react/react-in-jsx-scope": "off",
@@ -57,7 +71,7 @@
       }
     },
     {
-      "files": ["src/pages/**", "src/app/**"],
+      "files": ["src/app/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
