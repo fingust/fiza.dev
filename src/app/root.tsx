@@ -1,6 +1,6 @@
-import { LucideProvider } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, type MetaFunction } from 'react-router';
+import { IconProvider } from '@/shared/icons';
 import '@/shared/styles/global.css';
 
 export const meta: MetaFunction = () => [
@@ -37,9 +37,8 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    // App-wide icon defaults; individual icons override only when needed.
-    <LucideProvider size={20} strokeWidth={1.75}>
+    <IconProvider>
       <Outlet />
-    </LucideProvider>
+    </IconProvider>
   );
 }
