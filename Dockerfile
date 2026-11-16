@@ -11,5 +11,6 @@ RUN npm run build
 # 2. Serve it with nginx (stable branch; unprivileged image: runs as non-root, listens on 8080).
 FROM nginxinc/nginx-unprivileged:1.30-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/security-headers.conf /etc/nginx/security-headers.conf
 COPY --from=build /app/build/client /usr/share/nginx/html
 EXPOSE 8080
