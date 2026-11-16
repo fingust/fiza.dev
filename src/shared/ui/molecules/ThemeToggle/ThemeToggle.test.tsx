@@ -1,15 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ThemeProvider } from '@/shared/theme';
 import { ThemeToggle } from './ThemeToggle';
 
 function renderToggle() {
-  return render(
-    <ThemeProvider>
-      <ThemeToggle />
-    </ThemeProvider>,
-  );
+  return render(<ThemeToggle />);
 }
 
 describe('ThemeToggle', () => {

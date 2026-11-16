@@ -1,3 +1,2 @@
-export { ThemeProvider } from './ThemeProvider';
 export { useTheme } from './useTheme';
-export type { Theme } from './theme-context';
+export type { Theme } from './theme-store';

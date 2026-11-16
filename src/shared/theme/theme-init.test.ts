@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import themeInitScript from '../../../public/theme-init.js?raw';
-import { THEME_STORAGE_KEY } from './theme-context';
+import themeInitScript from '@public/theme-init.js?raw';
+import { THEME_STORAGE_KEY } from './theme-store';
 
 /**
  * public/theme-init.js is copied as-is (not bundled), so it can't import
  * THEME_STORAGE_KEY. These tests run the real script and fail if its storage
- * key ever drifts from the one ThemeProvider uses.
+ * key ever drifts from the one the theme store uses.
  */
 function runThemeInit() {
   new Function(themeInitScript)();

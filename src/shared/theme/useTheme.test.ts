@@ -1,28 +1,26 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { THEME_STORAGE_KEY } from './theme-context';
-import { ThemeProvider } from './ThemeProvider';
+import { THEME_STORAGE_KEY } from './theme-store';
 import { useTheme } from './useTheme';
 
-const renderTheme = () => renderHook(useTheme, { wrapper: ThemeProvider });
 const appliedTheme = () => document.documentElement.dataset.theme;
 
-describe('ThemeProvider', () => {
+describe('useTheme', () => {
   afterEach(() => {
     delete document.documentElement.dataset.theme;
   });
 
-  it('starts from the theme already set on <html>', () => {
+  it('reads the theme from <html data-theme>', () => {
     document.documentElement.dataset.theme = 'dark';
 
-    const { result } = renderTheme();
+    const { result } = renderHook(useTheme);
 
     expect(result.current.theme).toBe('dark');
   });
 
   it('toggles the theme, updates <html> and saves the choice', () => {
     document.documentElement.dataset.theme = 'light';
-    const { result } = renderTheme();
+    const { result } = renderHook(useTheme);
 
     act(() => result.current.toggleTheme());
 
@@ -31,21 +29,25 @@ describe('ThemeProvider', () => {
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
   });
 
+  it('keeps every component in sync', () => {
+    document.documentElement.dataset.theme = 'light';
+    const first = renderHook(useTheme);
+    const second = renderHook(useTheme);
+
+    act(() => first.result.current.toggleTheme());
+
+    expect(second.result.current.theme).toBe('dark');
+  });
+
   it('still toggles when storage is unavailable', () => {
     document.documentElement.dataset.theme = 'light';
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('QuotaExceededError');
     });
-    const { result } = renderTheme();
+    const { result } = renderHook(useTheme);
 
     act(() => result.current.toggleTheme());
 
     expect(appliedTheme()).toBe('dark');
-  });
-
-  it('throws when useTheme is used outside the provider', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-
-    expect(() => renderHook(useTheme)).toThrow('useTheme must be used inside <ThemeProvider>');
   });
 });
