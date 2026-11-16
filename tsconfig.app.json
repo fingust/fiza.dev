@@ -16,6 +16,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* React Router typegen: lets route modules import types from './+types/<route>' */
+    "rootDirs": [".", "./.react-router/types"],
+
     /* Path aliases */
     "paths": {
       "@/*": ["./src/*"],
@@ -30,5 +33,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src", ".react-router/types/**/*"]
 }

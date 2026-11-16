@@ -14,6 +14,7 @@ Personal CV and portfolio website.
 | ---------------------- | ----------------------------------------------------- |
 | `npm run dev`          | Start the dev server                                  |
 | `npm run build`        | Type-check and build to `build/client/`               |
+| `npm run typecheck`    | Generate route types and type-check                   |
 | `npm run preview`      | Build and serve the production image locally (Docker) |
 | `npm run preview:stop` | Stop the preview                                      |
 | `npm test`             | Run tests once                                        |
