@@ -31,7 +31,3 @@ The image builds the site and serves it with nginx on port 8080.
 docker compose up -d --build              # http://localhost:8080
 PORT=3000 docker compose up -d --build    # http://localhost:3000
 ```
-
-## License
-
-[GPL-3.0](LICENSE)
