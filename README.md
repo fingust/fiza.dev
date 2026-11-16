@@ -14,7 +14,6 @@ Personal CV and portfolio website.
 | ---------------------- | --------------------------------------- |
 | `npm run dev`          | Start the dev server                    |
 | `npm run build`        | Type-check and build to `build/client/` |
-| `npm run preview`      | Serve the production build              |
 | `npm test`             | Run tests once                          |
 | `npm run test:watch`   | Run tests in watch mode                 |
 | `npm run lint`         | Lint with Oxlint                        |
