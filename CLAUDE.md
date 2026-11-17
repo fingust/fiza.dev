@@ -17,7 +17,7 @@ Personal CV and portfolio site: React 19 + TypeScript, React Router 8 in framewo
 - `src/app/routes/`: page route modules; each page is the route module (default export, plus `meta` etc.).
 - `src/app/layouts/`: layout route modules, named after the template they render (`main-layout.tsx` → `MainTemplate`).
 - `src/features/<name>/`: feature code, imported only through its `index.ts`.
-- `src/shared/`: framework-free code. `ui/` follows Atomic Design (`atoms`, `molecules`, `organisms`, `templates`); `theme/`, `icons/` and `styles/` are modules.
+- `src/shared/`: code that doesn't depend on `app` or features (third-party libraries are fine). `ui/` follows Atomic Design (`atoms`, `molecules`, `organisms`, `templates`); `theme/`, `icons/` and `styles/` are modules.
 - `scripts/`: build-time Node scripts (run with Node 24's built-in TypeScript support).
 - `docker/`: nginx config and security headers.
 
@@ -27,7 +27,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 
 ## Conventions
 
-- One folder per component: `Name.tsx`, `Name.module.css`, `Name.test.tsx` and an `index.ts` re-export. Never put code in `index.tsx`.
+- One folder per component: `Name.tsx`, `Name.module.css`, `Name.test.tsx` (when the component has behaviour to test) and an `index.ts` re-export. Never put code in `index.tsx`.
 - `index.ts` files exist only per component folder and at module boundaries (features, `theme`, `icons`). No layer-level barrels (`atoms/index.ts`, `molecules/index.ts` etc.); import from the component folder, e.g. `@/shared/ui/molecules/ThemeToggle`.
 - Aliases: `@/` → `src/`, `@public/` → `public/`.
 - Styling: CSS Modules plus design tokens in `src/shared/styles/tokens.css`. Avoid the React `style` prop (the CSP blocks inline styles in prerendered HTML).
@@ -48,6 +48,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 ## Workflow
 
 - Work in small, functional commits: each one builds, lints and passes tests on its own.
+- Build outside-in: wire a feature onto the page first, then add behaviour, styling and tests in follow-up commits.
 - Claude stages and explains the changes; the user reviews and commits. Don't run `git commit` unless asked.
 - Verify the staged snapshot in isolation (`git checkout-index` into a scratch dir) before calling a commit ready.
 - Docs (README etc.) describe the current state only; no roadmaps or TODO sections.
