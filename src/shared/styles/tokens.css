@@ -70,6 +70,14 @@
 
   /* Decorative gradient (borders, bars): contrast-insensitive */
   --gradient-accent: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-400) 100%);
+  /* Accent hairline that fades out at both ends */
+  --gradient-hairline: linear-gradient(
+    90deg,
+    transparent,
+    var(--blue-700) 30%,
+    var(--blue-400) 70%,
+    transparent
+  );
   /* Gradient used for text: kept dark enough for AA large-text contrast on light bg */
   --gradient-text: linear-gradient(
     120deg,
@@ -100,6 +108,13 @@
   --color-primary-soft: color-mix(in srgb, var(--blue-300) 12%, transparent);
 
   --gradient-accent: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-300) 100%);
+  --gradient-hairline: linear-gradient(
+    90deg,
+    transparent,
+    var(--blue-700) 30%,
+    var(--blue-300) 70%,
+    transparent
+  );
   --gradient-text: linear-gradient(
     120deg,
     var(--blue-400) 0%,

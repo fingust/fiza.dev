@@ -1,23 +1,22 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { MainTemplate } from './MainTemplate';
 
 describe('MainTemplate', () => {
-  it('renders the page content inside <main>', () => {
+  it('renders the header, the page content inside <main>, and the footer', () => {
     render(
-      <MainTemplate>
-        <h1>Some page</h1>
-      </MainTemplate>,
+      <MemoryRouter>
+        <MainTemplate brand="Jane Doe" links={[{ to: '/', label: 'Home' }]} owner="Jane Doe">
+          <h1>Some page</h1>
+        </MainTemplate>
+      </MemoryRouter>,
     );
 
+    expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('main')).toContainElement(
       screen.getByRole('heading', { level: 1, name: 'Some page' }),
     );
-  });
-
-  it('includes the theme toggle', () => {
-    render(<MainTemplate>content</MainTemplate>);
-
-    expect(screen.getByRole('button', { name: /switch to/i })).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 });
