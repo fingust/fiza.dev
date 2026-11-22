@@ -3,6 +3,7 @@ import { type FocusEvent, type KeyboardEvent, useId, useRef, useState } from 're
 import { useClickOutside } from '@/shared/hooks/useClickOutside';
 import { useHiddenOnResize } from '@/shared/hooks/useHiddenOnResize';
 import { Container } from '@/shared/ui/atoms/Container';
+import { IconButton } from '@/shared/ui/atoms/IconButton';
 import { NavList, type NavListLink } from '@/shared/ui/molecules/NavList';
 import styles from './MobileMenu.module.css';
 
@@ -48,17 +49,15 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
       onKeyDown={onKeyDown}
       onBlur={onBlur}
     >
-      <button
+      <IconButton
         ref={buttonRef}
-        type="button"
-        className={styles.button}
+        label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? 'Close menu' : 'Open menu'}
         onClick={() => setOpen((isOpen) => !isOpen)}
       >
         {open ? <X /> : <Menu />}
-      </button>
+      </IconButton>
 
       <nav id={panelId} aria-label="Main" className={styles.panel} hidden={!open}>
         <Container>
