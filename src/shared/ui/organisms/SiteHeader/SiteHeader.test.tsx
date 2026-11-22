@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { SiteHeader } from './SiteHeader';
 
 describe('SiteHeader', () => {
-  it('renders the brand and the nav links', () => {
+  it('renders the brand and the nav links, with the menu closed', () => {
     render(
       <MemoryRouter>
         <SiteHeader
@@ -21,5 +21,9 @@ describe('SiteHeader', () => {
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(nav).toContainElement(screen.getByRole('link', { name: 'Home' }));
     expect(nav).toContainElement(screen.getByRole('link', { name: 'CV' }));
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 });

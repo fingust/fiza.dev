@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/shared/ui/organisms/SiteFooter';
-import { SiteHeader, type SiteHeaderLink } from '@/shared/ui/organisms/SiteHeader';
+import type { NavListLink } from '@/shared/ui/molecules/NavList';
+import { SiteHeader } from '@/shared/ui/organisms/SiteHeader';
 
 interface MainTemplateProps {
   /** Site name shown in the header. */
   brand: string;
-  links: SiteHeaderLink[];
+  links: NavListLink[];
   /** Name shown in the footer. */
   owner: string;
   children: ReactNode;

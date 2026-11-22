@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router';
 import { profile } from '@/features/profile';
-import type { SiteHeaderLink } from '@/shared/ui/organisms/SiteHeader';
+import type { NavListLink } from '@/shared/ui/molecules/NavList';
 import { MainTemplate } from '@/shared/ui/templates/MainTemplate';
 
-const navLinks: SiteHeaderLink[] = [
+const navLinks: NavListLink[] = [
   { to: '/', label: 'Home' },
   { to: '/cv', label: 'CV' },
   { to: '/projects', label: 'Projects' },

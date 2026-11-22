@@ -17,7 +17,7 @@ Personal CV and portfolio site: React 19 + TypeScript, React Router 8 in framewo
 - `src/app/routes/`: page route modules; each page is the route module (default export, plus `meta` etc.).
 - `src/app/layouts/`: layout route modules, named after the template they render (`main-layout.tsx` → `MainTemplate`).
 - `src/features/<name>/`: feature code, imported only through its `index.ts`.
-- `src/shared/`: code that doesn't depend on `app` or features (third-party libraries are fine). `ui/` follows Atomic Design (`atoms`, `molecules`, `organisms`, `templates`); `theme/`, `icons/` and `styles/` are modules.
+- `src/shared/`: code that doesn't depend on `app` or features (third-party libraries are fine). `ui/` follows Atomic Design (`atoms`, `molecules`, `organisms`, `templates`); `theme/`, `icons/` and `styles/` are modules. `hooks/` holds generic React hooks, one folder per hook (like components).
 - `scripts/`: build-time Node scripts (run with Node 24's built-in TypeScript support).
 - `docker/`: nginx config and security headers.
 
@@ -33,6 +33,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Styling: CSS Modules plus design tokens in `src/shared/styles/tokens.css`. Avoid the React `style` prop (the CSP blocks inline styles in prerendered HTML).
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`.
 - Comments describe the general rule; don't name specific pages or routes as examples.
+- Add abstractions and dependencies when a real second use appears, not in advance.
 - Tests: Vitest + Testing Library next to the code. Generic browser state (`localStorage`) is reset in `src/test/setup.ts`; feature-specific state is reset in that feature's tests. Avoid change-detector tests that only repeat config values.
 
 ## Gotchas

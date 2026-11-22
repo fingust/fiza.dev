@@ -1,1 +1,1 @@
-export { SiteHeader, type SiteHeaderLink } from './SiteHeader';
+export { SiteHeader } from './SiteHeader';

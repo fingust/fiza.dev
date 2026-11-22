@@ -1,19 +1,13 @@
 import { Link } from 'react-router';
 import { Container } from '@/shared/ui/atoms/Container';
-import { NavItem } from '@/shared/ui/atoms/NavItem';
+import { NavList, type NavListLink } from '@/shared/ui/molecules/NavList';
 import { ThemeToggle } from '@/shared/ui/molecules/ThemeToggle';
+import { MobileMenu } from '@/shared/ui/organisms/MobileMenu';
 import styles from './SiteHeader.module.css';
-
-export interface SiteHeaderLink {
-  to: string;
-  label: string;
-  /** Mark the link as current only on its exact path, not on nested ones. */
-  end?: boolean;
-}
 
 interface SiteHeaderProps {
   brand: string;
-  links: SiteHeaderLink[];
+  links: NavListLink[];
 }
 
 const initials = (name: string) =>
@@ -36,19 +30,13 @@ export function SiteHeader({ brand, links }: SiteHeaderProps) {
         </Link>
 
         <div className={styles.actions}>
-          <nav aria-label="Main">
-            <ul className={styles.list}>
-              {links.map(({ to, label, end }) => (
-                <li key={to}>
-                  <NavItem to={to} end={end}>
-                    {label}
-                  </NavItem>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label="Main" className={styles.nav}>
+            <NavList links={links} />
           </nav>
 
           <ThemeToggle />
+
+          <MobileMenu links={links} className={styles.mobileMenu} />
         </div>
       </Container>
     </header>
