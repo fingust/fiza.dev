@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/shared/ui/organisms/SiteFooter';
 import type { NavListLink } from '@/shared/ui/molecules/NavList';
 import { SiteHeader } from '@/shared/ui/organisms/SiteHeader';
+import styles from './MainTemplate.module.css';
 
 interface MainTemplateProps {
   /** Site name shown in the header. */
@@ -16,8 +17,16 @@ interface MainTemplateProps {
 export function MainTemplate({ brand, links, owner, children }: MainTemplateProps) {
   return (
     <>
+      <a href="#main" className={styles.skipLink}>
+        Skip to content
+      </a>
+
       <SiteHeader brand={brand} links={links} />
-      <main>{children}</main>
+
+      <main id="main" tabIndex={-1} className={styles.main}>
+        {children}
+      </main>
+
       <SiteFooter owner={owner} />
     </>
   );

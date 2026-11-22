@@ -1,0 +1,27 @@
+/* Off-screen until focused, so keyboard users can jump past the header. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Scrolled to below the sticky header when the skip link jumps here. */
+.main {
+  scroll-margin-top: var(--header-height);
+}
+
+/* Focusable only from code and the skip link; it isn't a control, so no focus outline. */
+.main:focus {
+  outline: none;
+}
