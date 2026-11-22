@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { SiteFooter } from '@/shared/ui/organisms/SiteFooter';
 import type { NavListLink } from '@/shared/ui/molecules/NavList';
 import { SiteHeader } from '@/shared/ui/organisms/SiteHeader';
@@ -10,11 +10,12 @@ interface MainTemplateProps {
   links: NavListLink[];
   /** Name shown in the footer. */
   owner: string;
+  mainRef?: Ref<HTMLElement>;
   children: ReactNode;
 }
 
 /** Page frame shared by the whole site; the page content goes in `children`. */
-export function MainTemplate({ brand, links, owner, children }: MainTemplateProps) {
+export function MainTemplate({ brand, links, owner, mainRef, children }: MainTemplateProps) {
   return (
     <>
       <a href="#main" className={styles.skipLink}>
@@ -23,7 +24,7 @@ export function MainTemplate({ brand, links, owner, children }: MainTemplateProp
 
       <SiteHeader brand={brand} links={links} />
 
-      <main id="main" tabIndex={-1} className={styles.main}>
+      <main ref={mainRef} id="main" tabIndex={-1} className={styles.main}>
         {children}
       </main>
 
