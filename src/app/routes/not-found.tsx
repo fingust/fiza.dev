@@ -1,4 +1,12 @@
 import { Link } from 'react-router';
+import { pageMeta } from '@/features/profile';
+import type { Route } from './+types/not-found';
+
+export const meta: Route.MetaFunction = () => [
+  ...pageMeta({ section: 'Page not found', description: 'This page doesn’t exist.' }),
+  // Keep error pages out of search results.
+  { name: 'robots', content: 'noindex' },
+];
 
 export default function NotFound() {
   return (

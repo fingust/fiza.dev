@@ -1,16 +1,12 @@
 import type { ReactNode } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
+import { pageMeta, profile } from '@/features/profile';
 import { IconProvider } from '@/shared/icons';
 import '@/shared/styles/global.css';
 import type { Route } from './+types/root';
 
-export const meta: Route.MetaFunction = () => [
-  { title: 'My Name · Software Engineer' },
-  {
-    name: 'description',
-    content: 'Software Engineer specialising in Angular and React. CV and project portfolio.',
-  },
-];
+// Default for every page; a page's own `meta` export replaces it entirely.
+export const meta: Route.MetaFunction = () => pageMeta({ description: profile.siteDescription });
 
 /** HTML document shell for every page. React Router picks it up by the `Layout` export name. */
 export function Layout({ children }: { children: ReactNode }) {
