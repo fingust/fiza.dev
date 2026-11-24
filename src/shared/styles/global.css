@@ -33,7 +33,7 @@ a:hover {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--blue-400) 35%, transparent);
+  background: var(--color-selection);
 }
 
 @media (prefers-reduced-motion: reduce) {

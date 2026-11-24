@@ -67,6 +67,7 @@
   --color-primary-hover: var(--blue-800);
   --color-on-primary: #ffffff;
   --color-primary-soft: color-mix(in srgb, var(--blue-700) 9%, transparent);
+  --color-selection: color-mix(in srgb, var(--blue-400) 35%, transparent);
 
   /* Decorative gradient (borders, bars): contrast-insensitive */
   --gradient-accent: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-400) 100%);
@@ -106,6 +107,7 @@
   --color-primary-hover: var(--blue-200);
   --color-on-primary: #04121f;
   --color-primary-soft: color-mix(in srgb, var(--blue-300) 12%, transparent);
+  --color-selection: color-mix(in srgb, var(--blue-300) 35%, transparent);
 
   --gradient-accent: linear-gradient(135deg, var(--blue-700) 0%, var(--blue-300) 100%);
   --gradient-hairline: linear-gradient(
