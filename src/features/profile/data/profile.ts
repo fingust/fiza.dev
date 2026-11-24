@@ -1,6 +1,6 @@
 import type { Profile } from '../types';
 
-/** Personal details live in this one file. Replace the placeholders before deploying. */
+/** Personal details and copy about me live in this one file. */
 export const profile: Profile = {
   name: 'Žan Fingušt',
   title: 'Software Engineer',
