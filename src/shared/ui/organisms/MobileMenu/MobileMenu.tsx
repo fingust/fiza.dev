@@ -17,19 +17,19 @@ interface MobileMenuProps {
  * width. Place it inside a positioned element (e.g. a sticky header).
  */
 export function MobileMenu({ links, className }: MobileMenuProps) {
-  const [open, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
-  const close = () => setOpen(false);
+  const close = () => setIsOpen(false);
 
-  useClickOutside(rootRef, close, open);
-  useHiddenOnResize(rootRef, close, open);
+  useClickOutside(rootRef, close, isOpen);
+  useHiddenOnResize(rootRef, close, isOpen);
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     // Escape, while focus is in the menu, closes it and returns focus to its button.
-    if (open && event.key === 'Escape') {
+    if (isOpen && event.key === 'Escape') {
       close();
       buttonRef.current?.focus();
     }
@@ -38,7 +38,7 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
   // Moving focus out of the menu closes it.
   const onBlur = (event: FocusEvent<HTMLElement>) => {
     const next = event.relatedTarget;
-    if (open && next && !event.currentTarget.contains(next)) close();
+    if (isOpen && next && !event.currentTarget.contains(next)) close();
   };
 
   return (
@@ -51,15 +51,15 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
     >
       <IconButton
         ref={buttonRef}
-        label={open ? 'Close menu' : 'Open menu'}
-        aria-expanded={open}
+        label={isOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={isOpen}
         aria-controls={panelId}
-        onClick={() => setOpen((isOpen) => !isOpen)}
+        onClick={() => setIsOpen((wasOpen) => !wasOpen)}
       >
-        {open ? <X /> : <Menu />}
+        {isOpen ? <X /> : <Menu />}
       </IconButton>
 
-      <nav id={panelId} aria-label="Main" className={styles.panel} hidden={!open}>
+      <nav id={panelId} aria-label="Main" className={styles.panel} hidden={!isOpen}>
         <Container>
           <NavList links={links} direction="column" onNavigate={close} />
         </Container>

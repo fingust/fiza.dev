@@ -34,6 +34,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`.
 - Comments describe the general rule; don't name specific pages or routes as examples.
 - Add abstractions and dependencies when a real second use appears, not in advance.
+- Boolean state is named `isX` / `hasX` (e.g. `isOpen`).
 - Tests: Vitest + Testing Library next to the code. Generic browser state (`localStorage`) is reset in `src/test/setup.ts`; feature-specific state is reset in that feature's tests. Avoid change-detector tests that only repeat config values.
 
 ## Gotchas
