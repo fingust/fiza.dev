@@ -1,0 +1,49 @@
+.timeline {
+  --dot-size: 0.75rem;
+  --dot-top: var(--timeline-dot-top, 0.35em);
+
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  padding-block-end: var(--space-6);
+}
+
+.entry:last-child {
+  padding-block-end: 0;
+}
+
+/* Dot marking the entry. */
+.entry::before {
+  content: '';
+  position: absolute;
+  top: var(--dot-top);
+  left: 0;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+}
+
+/* Line from this entry's dot down to the next one. */
+.entry::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--dot-top) + var(--dot-size));
+  bottom: calc(-1 * var(--dot-top));
+  left: calc(var(--dot-size) / 2 - 1px);
+  width: 2px;
+  background: var(--color-border);
+}
+
+/* The last entry has no next dot: run the line alongside it and fade it out. */
+.entry:last-child::after {
+  bottom: 0;
+  background: linear-gradient(var(--color-border), transparent);
+}

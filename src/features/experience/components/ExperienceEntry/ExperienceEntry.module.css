@@ -1,0 +1,26 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.title {
+  margin: 0;
+}
+
+.subtitle,
+.aside {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.aside {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.details {
+  margin-block-start: var(--space-3);
+}
