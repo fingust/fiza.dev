@@ -2,6 +2,7 @@ import { education, jobs } from '@/features/experience';
 import { pageMeta, profile } from '@/features/profile';
 import { competencies, skillGroups, softSkills } from '@/features/skills';
 import { Container } from '@/shared/ui/atoms/Container';
+import { TagList } from '@/shared/ui/molecules/TagList';
 import type { Route } from './+types/cv';
 
 export const meta: Route.MetaFunction = () =>
@@ -25,11 +26,7 @@ export default function Cv() {
         {skillGroups.map((group) => (
           <div key={group.label}>
             <h3>{group.label}</h3>
-            <ul>
-              {group.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <TagList items={group.items} />
           </div>
         ))}
       </section>
