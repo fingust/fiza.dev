@@ -19,6 +19,41 @@
 /* Scrolled to below the sticky header when the skip link jumps here. */
 .main {
   scroll-margin-top: var(--header-height);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+/* Default rhythm for page content, in the base layer so component styles override it. */
+@layer base {
+  .main h1 {
+    margin-block-end: var(--space-6);
+  }
+
+  .main section + section,
+  .main article + article {
+    margin-block-start: var(--space-7);
+  }
+
+  .main h2 {
+    margin-block-end: var(--space-4);
+  }
+
+  .main h3 {
+    margin-block: var(--space-5) var(--space-2);
+  }
+
+  .main :is(p, ul, ol, dl) + :is(p, ul, ol, dl) {
+    margin-block-start: var(--space-3);
+  }
+
+  .main li + li,
+  .main dd + dt {
+    margin-block-start: var(--space-1);
+  }
+
+  /* Keep lines of text at a comfortable reading length. */
+  .main :is(p, li, dd) {
+    max-width: 70ch;
+  }
 }
 
 /* Focusable only from code and the skip link; it isn't a control, so no focus outline. */
