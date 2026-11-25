@@ -16,7 +16,7 @@ Personal CV and portfolio site: React 19 + TypeScript, React Router 8 in framewo
 - `src/app/`: React Router wiring. `root.tsx` is the HTML shell (`Layout` export) and providers; `routes.ts` is the route config.
 - `src/app/routes/`: page route modules; each page is the route module (default export, plus `meta` etc.).
 - `src/app/layouts/`: layout route modules, named after the template they render (`main-layout.tsx` → `MainTemplate`).
-- `src/features/<name>/`: feature code, imported only through its `index.ts`.
+- `src/features/<name>/`: feature code, imported only through its `index.ts`: `data/`, `lib/`, `types.ts`, and `components/` (one folder per component, as in `shared/ui`).
 - `src/shared/`: code that doesn't depend on `app` or features (third-party libraries are fine). `ui/` follows Atomic Design (`atoms`, `molecules`, `organisms`, `templates`); `theme/`, `icons/` and `styles/` are modules. `hooks/` holds generic React hooks, one folder per hook (like components).
 - `scripts/`: build-time Node scripts (run with Node 24's built-in TypeScript support).
 - `docker/`: nginx config and security headers.

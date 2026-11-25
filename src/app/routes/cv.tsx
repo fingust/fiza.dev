@@ -1,8 +1,9 @@
-import { education, jobs } from '@/features/experience';
+import { ExperienceEntry, education, jobs } from '@/features/experience';
 import { pageMeta, profile } from '@/features/profile';
 import { competencies, skillGroups, softSkills } from '@/features/skills';
 import { Container } from '@/shared/ui/atoms/Container';
 import { TagList } from '@/shared/ui/molecules/TagList';
+import { Timeline } from '@/shared/ui/molecules/Timeline';
 import type { Route } from './+types/cv';
 
 export const meta: Route.MetaFunction = () =>
@@ -56,32 +57,42 @@ export default function Cv() {
 
       <section>
         <h2>Employment history</h2>
-        {jobs.map((job) => (
-          <article key={`${job.company}-${job.start}`}>
-            <h3>{job.role}</h3>
-            <p>
-              {job.company} · {job.start} – {job.end}
-            </p>
-            <ul>
-              {job.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        <Timeline
+          entries={jobs.map((job) => ({
+            key: `${job.company}-${job.start}`,
+            content: (
+              <ExperienceEntry
+                title={job.role}
+                subtitle={job.company}
+                aside={`${job.start} – ${job.end}`}
+              >
+                <ul>
+                  {job.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </ExperienceEntry>
+            ),
+          }))}
+        />
       </section>
 
       <section>
         <h2>Education</h2>
-        {education.map((entry) => (
-          <article key={entry.qualification}>
-            <h3>{entry.qualification}</h3>
-            <p>
-              {entry.url ? <a href={entry.url}>{entry.institution}</a> : entry.institution} ·{' '}
-              {entry.start} – {entry.end}
-            </p>
-          </article>
-        ))}
+        <Timeline
+          entries={education.map((entry) => ({
+            key: entry.qualification,
+            content: (
+              <ExperienceEntry
+                title={entry.qualification}
+                subtitle={
+                  entry.url ? <a href={entry.url}>{entry.institution}</a> : entry.institution
+                }
+                aside={`${entry.start} – ${entry.end}`}
+              />
+            ),
+          }))}
+        />
       </section>
     </Container>
   );
