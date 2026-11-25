@@ -32,6 +32,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Aliases: `@/` → `src/`, `@public/` → `public/`.
 - Styling: CSS Modules plus design tokens in `src/shared/styles/tokens.css`. Avoid the React `style` prop (the CSP blocks inline styles in prerendered HTML).
 - Cascade layers (declared in `global.css`): `reset`, then `base` for global and shared default styles (element styles, page rhythm). Component CSS Modules stay unlayered, so they always override both.
+- Components don't set outer margins; the parent layout spaces them (centring with `margin-inline: auto` is fine).
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`.
 - Comments describe the general rule; don't name specific pages or routes as examples.
 - Add abstractions and dependencies when a real second use appears, not in advance.
