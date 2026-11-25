@@ -34,7 +34,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Cascade layers (declared in `global.css`): `reset`, then `base` for global and shared default styles (element styles, page rhythm). Component CSS Modules stay unlayered, so they always override both.
 - Components don't set outer margins; the parent layout spaces them (centring with `margin-inline: auto` is fine).
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`.
-- Comments describe the general rule; don't name specific pages or routes as examples.
+- Comments describe the general rule; don't name specific pages, routes or features' uses as examples.
 - Add abstractions and dependencies when a real second use appears, not in advance.
 - Boolean state is named `isX` / `hasX` (e.g. `isOpen`).
 - Tests: Vitest + Testing Library next to the code. Generic browser state (`localStorage`) is reset in `src/test/setup.ts`; feature-specific state is reset in that feature's tests. Avoid change-detector tests that only repeat config values.
