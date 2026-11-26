@@ -1,7 +1,6 @@
 import { pageMeta, profile } from '@/features/profile';
-import { projects } from '@/features/projects';
+import { ProjectList, projects } from '@/features/projects';
 import { Container } from '@/shared/ui/atoms/Container';
-import { TagList } from '@/shared/ui/molecules/TagList';
 import type { Route } from './+types/projects';
 
 export const meta: Route.MetaFunction = () =>
@@ -14,20 +13,7 @@ export default function Projects() {
   return (
     <Container>
       <h1>Projects</h1>
-
-      {projects.map((project) => (
-        <article key={project.slug}>
-          <h2>{project.title}</h2>
-          {project.context && <p>{project.context}</p>}
-          <p>{project.summary}</p>
-          <TagList items={project.tech} label="Technologies" />
-          <ul aria-label="Contributions">
-            {project.contributions.map((contribution) => (
-              <li key={contribution}>{contribution}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
+      <ProjectList projects={projects} />
     </Container>
   );
 }
