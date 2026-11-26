@@ -1,4 +1,4 @@
-import { Hero, profile } from '@/features/profile';
+import { Hero, HighlightList, profile } from '@/features/profile';
 import { ButtonLink } from '@/shared/ui/atoms/ButtonLink';
 import { Container } from '@/shared/ui/atoms/Container';
 
@@ -23,13 +23,7 @@ export default function Home() {
 
       <section>
         <h2>Highlights</h2>
-        <ul>
-          {profile.highlights.map((highlight) => (
-            <li key={highlight.label}>
-              <strong>{highlight.value}</strong> {highlight.label}
-            </li>
-          ))}
-        </ul>
+        <HighlightList />
       </section>
 
       <section>

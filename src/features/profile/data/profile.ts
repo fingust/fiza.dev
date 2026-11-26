@@ -14,8 +14,17 @@ export const profile: Profile = {
   personalIntro:
     "I enjoy building well-structured software, solving technical problems and finding practical solutions to complex challenges. I value maintainability, thoughtful design and collaboration, and enjoy working with different technologies and exploring new approaches. I'm always interested in learning something new and expanding my skills.",
   highlights: [
-    { value: '6+', label: 'years of professional experience' },
-    { value: 'Angular & React', label: 'primary frontend frameworks' },
-    { value: 'Full stack', label: 'with Java, Spring Boot and .NET' },
+    {
+      value: '6+ years of experience',
+      label: 'Building and maintaining enterprise web applications.',
+    },
+    {
+      value: 'Angular & React',
+      label: 'Built UIs from reusable components to application architecture.',
+    },
+    {
+      value: 'Backend background',
+      label: 'Built features in Java, Spring Boot and .NET.',
+    },
   ],
 };
