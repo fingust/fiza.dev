@@ -37,6 +37,17 @@
     margin-block-end: var(--space-4);
   }
 
+  /* Short accent bar under headings that open a section. */
+  .main section > h2::after {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-block-start: var(--space-2);
+    border-radius: 3px;
+    background: var(--gradient-accent);
+  }
+
   .main h3 {
     margin-block: var(--space-5) var(--space-2);
   }
