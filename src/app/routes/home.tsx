@@ -1,19 +1,20 @@
-import { Link } from 'react-router';
-import { profile } from '@/features/profile';
+import { Hero, profile } from '@/features/profile';
+import { ButtonLink } from '@/shared/ui/atoms/ButtonLink';
 import { Container } from '@/shared/ui/atoms/Container';
 
 export default function Home() {
   return (
     <Container>
-      <section>
-        <h1>{profile.name}</h1>
-        <p>
-          {profile.title} · {profile.location}
-        </p>
-        <p>
-          <Link to="/projects">View projects</Link> · <Link to="/cv">Read CV</Link>
-        </p>
-      </section>
+      <Hero
+        actions={
+          <>
+            <ButtonLink to="/cv">Read CV</ButtonLink>
+            <ButtonLink to="/projects" variant="secondary">
+              View projects
+            </ButtonLink>
+          </>
+        }
+      />
 
       <section>
         <h2>About</h2>
