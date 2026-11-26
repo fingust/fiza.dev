@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
-import styles from './IconButton.module.css';
+import buttonStyles from '@/shared/styles/button.module.css';
 
 interface IconButtonProps extends Omit<ComponentProps<'button'>, 'aria-label' | 'children'> {
   /** Accessible name; the icon alone isn't announced. */
@@ -12,7 +12,12 @@ interface IconButtonProps extends Omit<ComponentProps<'button'>, 'aria-label' | 
 /** Square button showing only an icon. */
 export function IconButton({ label, className, children, ...props }: IconButtonProps) {
   return (
-    <button type="button" {...props} aria-label={label} className={cn(styles.button, className)}>
+    <button
+      type="button"
+      {...props}
+      aria-label={label}
+      className={cn(buttonStyles.button, buttonStyles.secondary, buttonStyles.iconOnly, className)}
+    >
       {children}
     </button>
   );
