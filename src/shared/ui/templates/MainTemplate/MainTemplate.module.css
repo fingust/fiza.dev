@@ -22,6 +22,42 @@
   padding-block: var(--space-7) var(--space-8);
 }
 
+/*
+ * Decorative backdrop: a dot grid over a soft glow. Fixed under the header, so content scrolls
+ * over it. The negative z-index puts it in the root stacking context: above the page background,
+ * below all content.
+ */
+.main::before,
+.main::after {
+  content: '';
+  position: fixed;
+  inset-block-start: var(--header-height);
+  inset-inline: 0;
+  height: calc(100dvh - var(--header-height));
+  pointer-events: none;
+}
+
+/* Dots that fade out towards the edges. */
+.main::before {
+  z-index: -1;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-text-muted) 35%, transparent) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 1.5rem 1.5rem;
+  mask-image: radial-gradient(ellipse closest-side at 50% 40%, black, transparent);
+}
+
+/* Glow under the dots; `closest-side` fades it out before the box edges. */
+.main::after {
+  z-index: -2;
+  background: radial-gradient(
+    ellipse closest-side at 50% 35%,
+    color-mix(in srgb, var(--glow) 40%, transparent),
+    transparent
+  );
+}
+
 /* Default rhythm for page content, in the base layer so component styles override it. */
 @layer base {
   .main h1 {
