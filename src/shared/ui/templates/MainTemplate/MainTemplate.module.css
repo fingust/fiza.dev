@@ -60,8 +60,18 @@
 
 /* Default rhythm for page content, in the base layer so component styles override it. */
 @layer base {
+  /* Page titles get a subtle gradient fill. The padding stops letters' descenders and accents being cut off. */
   .main h1 {
+    width: fit-content;
+    padding-block: 0.15em;
     margin-block-end: var(--space-6);
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--color-primary) 70%, var(--color-text)),
+      var(--color-primary)
+    );
+    background-clip: text;
+    color: transparent;
   }
 
   .main section + section,
