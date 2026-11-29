@@ -82,6 +82,13 @@
     background: var(--color-selection);
   }
 
+  /* `data-preload` is set by theme-init.js until the app has hydrated; see root.tsx. */
+  [data-preload] *,
+  [data-preload] *::before,
+  [data-preload] *::after {
+    transition: none !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

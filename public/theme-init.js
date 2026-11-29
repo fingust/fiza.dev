@@ -6,10 +6,14 @@
  * 2. Otherwise follow the OS setting (prefers-color-scheme).
  * 3. Write the result to <html data-theme>, which switches the CSS tokens.
  *
+ * Also sets <html data-preload>, which turns transitions off until the app has hydrated
+ * (removed in root.tsx), so corrections after hydration don't animate.
+ *
  * localStorage can throw when storage is blocked; fall back to light then.
  * Wrapped in an IIFE so nothing leaks into the global scope.
  */
 (function () {
+  document.documentElement.dataset.preload = '';
   try {
     const saved = localStorage.getItem('theme');
     const dark = saved

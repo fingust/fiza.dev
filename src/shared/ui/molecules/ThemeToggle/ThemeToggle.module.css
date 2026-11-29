@@ -1,7 +1,0 @@
-.toggle svg {
-  transition: transform var(--duration-normal) var(--ease-out);
-}
-
-.toggle:hover svg {
-  transform: rotate(-20deg);
-}
