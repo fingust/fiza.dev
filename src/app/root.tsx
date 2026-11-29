@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 import { pageMeta, profile } from '@/features/profile';
 import { IconProvider } from '@/shared/icons';
@@ -33,6 +33,17 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  // Turns transitions on once hydration has settled. React's first render matches the
+  // build-time HTML and then corrects itself, which shouldn't animate. Double
+  // requestAnimationFrame ensures the corrected state is painted once with transitions still
+  // off before they're turned on.
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => delete document.documentElement.dataset.preload);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <IconProvider>
       <Outlet />
