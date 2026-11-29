@@ -1,0 +1,1 @@
+export { IconSwap } from './IconSwap';

@@ -1,0 +1,29 @@
+.swap {
+  display: grid;
+}
+
+/* Both icons share one grid cell. */
+.swap > * {
+  display: grid;
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    rotate var(--duration-normal) var(--ease-out),
+    scale var(--duration-normal) var(--ease-out);
+}
+
+/* The hidden icon is faded, shrunk and rotated. The two angles are opposite, so during a swap
+   both icons turn in the same direction. */
+.swap[data-swapped='true'] .first,
+.swap[data-swapped='false'] .second {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.swap[data-swapped='true'] .first {
+  rotate: 90deg;
+}
+
+.swap[data-swapped='false'] .second {
+  rotate: -90deg;
+}
