@@ -1,4 +1,4 @@
-import { Hero, HighlightList, profile } from '@/features/profile';
+import { ContactLinks, Hero, HighlightList, profile } from '@/features/profile';
 import { ButtonLink } from '@/shared/ui/atoms/ButtonLink';
 import { Container } from '@/shared/ui/atoms/Container';
 
@@ -28,14 +28,7 @@ export default function Home() {
 
       <section>
         <h2>Contact</h2>
-        <ul>
-          <li>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </li>
-          <li>
-            <a href={profile.linkedinUrl}>LinkedIn</a>
-          </li>
-        </ul>
+        <ContactLinks />
       </section>
     </Container>
   );
