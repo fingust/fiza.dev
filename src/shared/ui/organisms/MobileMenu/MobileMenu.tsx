@@ -4,6 +4,7 @@ import { useClickOutside } from '@/shared/hooks/useClickOutside';
 import { useHiddenOnResize } from '@/shared/hooks/useHiddenOnResize';
 import { Container } from '@/shared/ui/atoms/Container';
 import { IconButton } from '@/shared/ui/atoms/IconButton';
+import { IconSwap } from '@/shared/ui/atoms/IconSwap';
 import { NavList, type NavListLink } from '@/shared/ui/molecules/NavList';
 import styles from './MobileMenu.module.css';
 
@@ -56,11 +57,7 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
         aria-controls={panelId}
         onClick={() => setIsOpen((wasOpen) => !wasOpen)}
       >
-        {/* Both icons stay rendered, so the swap can be animated. */}
-        <span className={styles.icons}>
-          <Menu className={styles.menuIcon} />
-          <X className={styles.closeIcon} />
-        </span>
+        <IconSwap first={<Menu />} second={<X />} isSwapped={isOpen} />
       </IconButton>
 
       <nav id={panelId} aria-label="Main" className={styles.panel} hidden={!isOpen}>

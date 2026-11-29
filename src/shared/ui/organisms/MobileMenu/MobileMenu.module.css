@@ -21,30 +21,3 @@
   opacity: 0;
   translate: 0 calc(-1 * var(--space-2));
 }
-
-.icons {
-  display: grid;
-}
-
-/* The menu and close icons share one grid cell; one turns and fades into the other. */
-.icons > svg {
-  grid-area: 1 / 1;
-  transition:
-    opacity var(--duration-normal) var(--ease-out),
-    rotate var(--duration-normal) var(--ease-out),
-    scale var(--duration-normal) var(--ease-out);
-}
-
-[aria-expanded='true'] .menu-icon,
-[aria-expanded='false'] .close-icon {
-  opacity: 0;
-  scale: 0.6;
-}
-
-[aria-expanded='true'] .menu-icon {
-  rotate: 90deg;
-}
-
-[aria-expanded='false'] .close-icon {
-  rotate: -90deg;
-}
