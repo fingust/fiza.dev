@@ -1,3 +1,4 @@
+export { ContactLinks } from './components/ContactLinks';
 export { Hero } from './components/Hero';
 export { HighlightList } from './components/HighlightList';
 export { profile } from './data/profile';
