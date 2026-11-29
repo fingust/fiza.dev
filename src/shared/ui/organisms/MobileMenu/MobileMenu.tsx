@@ -56,7 +56,11 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
         aria-controls={panelId}
         onClick={() => setIsOpen((wasOpen) => !wasOpen)}
       >
-        {isOpen ? <X /> : <Menu />}
+        {/* Both icons stay rendered, so the swap can be animated. */}
+        <span className={styles.icons}>
+          <Menu className={styles.menuIcon} />
+          <X className={styles.closeIcon} />
+        </span>
       </IconButton>
 
       <nav id={panelId} aria-label="Main" className={styles.panel} hidden={!isOpen}>
