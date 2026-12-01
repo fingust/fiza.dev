@@ -27,4 +27,8 @@ export const profile: Profile = {
       label: 'Built features in Java, Spring Boot and .NET.',
     },
   ],
+  additionalInfo: [
+    { label: 'Languages', value: 'Slovenian (native), English (C1).' },
+    { label: 'Driver’s license', value: 'Category B (Car).' },
+  ],
 };

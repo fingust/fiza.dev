@@ -52,6 +52,4 @@ export const softSkills: SoftSkill[] = [
   },
   { label: 'Attention to detail', description: 'Careful, quality-focused approach to work.' },
   { label: 'Knowledge sharing', description: 'Mentoring new team members.' },
-  { label: 'Languages', description: 'Slovenian (native), English (C1).' },
-  { label: 'Driver’s license', description: 'Category B (Car).' },
 ];
