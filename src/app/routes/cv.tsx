@@ -1,6 +1,6 @@
 import { ExperienceEntry, education, jobs } from '@/features/experience';
 import { pageMeta, profile } from '@/features/profile';
-import { competencies, SkillGroupList, SoftSkillList } from '@/features/skills';
+import { CompetencyList, SkillGroupList, SoftSkillList } from '@/features/skills';
 import { Container } from '@/shared/ui/atoms/Container';
 import { LabelledList } from '@/shared/ui/molecules/LabelledList';
 import { Timeline } from '@/shared/ui/molecules/Timeline';
@@ -29,11 +29,7 @@ export default function Cv() {
 
       <section>
         <h2>Professional competencies</h2>
-        <ul>
-          {competencies.map((competency) => (
-            <li key={competency}>{competency}</li>
-          ))}
-        </ul>
+        <CompetencyList />
       </section>
 
       <section>
