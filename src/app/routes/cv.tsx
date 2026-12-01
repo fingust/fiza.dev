@@ -1,8 +1,7 @@
 import { ExperienceEntry, education, jobs } from '@/features/experience';
 import { pageMeta, profile } from '@/features/profile';
-import { competencies, skillGroups, softSkills } from '@/features/skills';
+import { competencies, SkillGroupList, softSkills } from '@/features/skills';
 import { Container } from '@/shared/ui/atoms/Container';
-import { TagList } from '@/shared/ui/molecules/TagList';
 import { Timeline } from '@/shared/ui/molecules/Timeline';
 import type { Route } from './+types/cv';
 
@@ -24,12 +23,7 @@ export default function Cv() {
 
       <section>
         <h2>Technical skills</h2>
-        {skillGroups.map((group) => (
-          <div key={group.label}>
-            <h3>{group.label}</h3>
-            <TagList items={group.items} />
-          </div>
-        ))}
+        <SkillGroupList />
       </section>
 
       <section>
