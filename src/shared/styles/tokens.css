@@ -24,6 +24,7 @@
   --text-2xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.125rem);
   --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
   --leading-tight: 1.15;
+  --leading-snug: 1.4;
   --leading-normal: 1.65;
 
   /* Spacing (4px scale) */
