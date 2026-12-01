@@ -1,4 +1,5 @@
-import type { ReactNode, Ref } from 'react';
+import { type ReactNode, type Ref, ViewTransition } from 'react';
+import { useLocation } from 'react-router';
 import { SiteFooter } from '@/shared/ui/organisms/SiteFooter';
 import type { NavListLink } from '@/shared/ui/molecules/NavList';
 import { SiteHeader } from '@/shared/ui/organisms/SiteHeader';
@@ -16,6 +17,8 @@ interface MainTemplateProps {
 
 /** Page frame shared by the whole site; the page content goes in `children`. */
 export function MainTemplate({ brand, links, owner, mainRef, children }: MainTemplateProps) {
+  const { pathname } = useLocation();
+
   return (
     <>
       <a href="#main" className={styles.skipLink}>
@@ -25,7 +28,9 @@ export function MainTemplate({ brand, links, owner, mainRef, children }: MainTem
       <SiteHeader brand={brand} links={links} />
 
       <main ref={mainRef} id="main" tabIndex={-1} className={styles.main}>
-        {children}
+        <ViewTransition key={pathname} name="page" update="none">
+          <div>{children}</div>
+        </ViewTransition>
       </main>
 
       <SiteFooter owner={owner} />

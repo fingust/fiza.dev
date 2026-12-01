@@ -58,6 +58,47 @@
   );
 }
 
+/*
+ * Page transition for the template's <ViewTransition name="page">: the old content fades out,
+ * the new one fades in while rising slightly.
+ */
+
+/* The browser's default cross-fade off for the rest; it would stretch the content and ghost
+   the footer. */
+::view-transition-group(page),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page) {
+  animation: page-out var(--duration-fast) var(--ease-out) both;
+}
+
+::view-transition-new(page) {
+  animation: page-in var(--duration-normal) var(--ease-out) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
 /* Default rhythm for page content, in the base layer so component styles override it. */
 @layer base {
   /* Page titles get a subtle gradient fill. The padding stops letters' descenders and accents being cut off. */
