@@ -150,7 +150,7 @@
 
   /* Keep lines of text at a comfortable reading length. */
   .main :is(p, li, dd) {
-    max-width: 70ch;
+    max-width: 65ch;
   }
 }
 
