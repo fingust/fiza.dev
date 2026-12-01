@@ -5,6 +5,7 @@ import { LinkedInIcon } from '@/shared/icons';
 import { ButtonLink } from '@/shared/ui/atoms/ButtonLink';
 import { IconButton } from '@/shared/ui/atoms/IconButton';
 import { IconSwap } from '@/shared/ui/atoms/IconSwap';
+import { Tooltip } from '@/shared/ui/atoms/Tooltip';
 import { profile } from '../../data/profile';
 import styles from './ContactLinks.module.css';
 
@@ -45,6 +46,8 @@ export function ContactLinks() {
     }
   };
 
+  const copyLabel = isShowingResult ? RESULT_LABELS[result] : 'Copy email';
+
   return (
     <div className={styles.links}>
       <span className={styles.email}>
@@ -52,16 +55,16 @@ export function ContactLinks() {
           <Mail aria-hidden="true" />
           {profile.email}
         </ButtonLink>
-        <IconButton
-          label={isShowingResult ? RESULT_LABELS[result] : 'Copy email'}
-          onClick={copyEmail}
-        >
-          <IconSwap
-            first={<Copy />}
-            second={result === 'copied' ? <Check /> : <X />}
-            isSwapped={isShowingResult}
-          />
-        </IconButton>
+
+        <Tooltip content={copyLabel} closeOnPress={false}>
+          <IconButton label={copyLabel} onClick={copyEmail}>
+            <IconSwap
+              first={<Copy />}
+              second={result === 'copied' ? <Check /> : <X />}
+              isSwapped={isShowingResult}
+            />
+          </IconButton>
+        </Tooltip>
       </span>
 
       <ButtonLink to={profile.linkedinUrl} variant="secondary">

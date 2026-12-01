@@ -1,0 +1,25 @@
+.tooltip {
+  max-width: 16rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  box-shadow: var(--shadow-md);
+}
+
+/* React Aria waits for these animations before mounting or removing the tooltip. */
+.tooltip[data-entering] {
+  animation: fade-in var(--duration-fast) var(--ease-out);
+}
+
+.tooltip[data-exiting] {
+  animation: fade-in var(--duration-fast) var(--ease-out) reverse;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
