@@ -2,6 +2,7 @@ import { ExperienceEntry, education, jobs } from '@/features/experience';
 import { pageMeta, profile } from '@/features/profile';
 import { competencies, SkillGroupList, SoftSkillList } from '@/features/skills';
 import { Container } from '@/shared/ui/atoms/Container';
+import { LabelledList } from '@/shared/ui/molecules/LabelledList';
 import { Timeline } from '@/shared/ui/molecules/Timeline';
 import type { Route } from './+types/cv';
 
@@ -77,6 +78,13 @@ export default function Cv() {
               />
             ),
           }))}
+        />
+      </section>
+
+      <section>
+        <h2>Additional information</h2>
+        <LabelledList
+          items={profile.additionalInfo.map((info) => ({ label: info.label, content: info.value }))}
         />
       </section>
     </Container>

@@ -3,6 +3,12 @@ export interface Highlight {
   label: string;
 }
 
+/** A fact for the CV's "Additional information" section, e.g. languages spoken. */
+export interface AdditionalInfo {
+  label: string;
+  value: string;
+}
+
 export interface Profile {
   name: string;
   title: string;
@@ -14,4 +20,5 @@ export interface Profile {
   professionalSummary: string;
   personalIntro: string;
   highlights: Highlight[];
+  additionalInfo: AdditionalInfo[];
 }
