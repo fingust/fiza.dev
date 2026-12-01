@@ -1,0 +1,25 @@
+.list {
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 48rem) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+/* Sits on the first line of text; keeps its size when the text wraps. */
+.icon {
+  flex-shrink: 0;
+  margin-block-start: 0.2em;
+  color: var(--color-primary);
+}
