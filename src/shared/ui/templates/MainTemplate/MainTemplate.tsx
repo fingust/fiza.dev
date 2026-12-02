@@ -25,7 +25,7 @@ export function MainTemplate({ brand, links, owner, mainRef, children }: MainTem
         Skip to content
       </a>
 
-      <SiteHeader brand={brand} links={links} />
+      <SiteHeader brand={brand} links={links} className={styles.header} />
 
       <main ref={mainRef} id="main" tabIndex={-1} className={styles.main}>
         <ViewTransition key={pathname} name="page" update="none">

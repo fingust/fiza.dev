@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { cn } from '@/shared/lib/cn';
 import { Container } from '@/shared/ui/atoms/Container';
 import { NavList, type NavListLink } from '@/shared/ui/molecules/NavList';
 import { ThemeToggle } from '@/shared/ui/molecules/ThemeToggle';
@@ -8,6 +9,7 @@ import styles from './SiteHeader.module.css';
 interface SiteHeaderProps {
   brand: string;
   links: NavListLink[];
+  className?: string;
 }
 
 const initials = (name: string) =>
@@ -18,9 +20,9 @@ const initials = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-export function SiteHeader({ brand, links }: SiteHeaderProps) {
+export function SiteHeader({ brand, links, className }: SiteHeaderProps) {
   return (
-    <header className={styles.header}>
+    <header className={cn(styles.header, className)}>
       <Container className={styles.inner}>
         <Link to="/" className={styles.brand}>
           <span className={styles.mark} aria-hidden="true">
