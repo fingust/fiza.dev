@@ -59,8 +59,9 @@
 }
 
 /*
- * Page transition for the template's <ViewTransition name="page">: the old content fades out,
- * the new one fades in while rising slightly.
+ * Page transition for the template's <ViewTransition name="page">: the new content fades in while
+ * rising slightly. The old content is hidden at once; the page has already scrolled to the top, so
+ * its snapshot would show in the wrong place.
  */
 
 /* The browser's default cross-fade off for the rest; it would stretch the content and ghost
@@ -72,17 +73,11 @@
 }
 
 ::view-transition-old(page) {
-  animation: page-out var(--duration-fast) var(--ease-out) both;
+  display: none;
 }
 
 ::view-transition-new(page) {
   animation: page-in var(--duration-normal) var(--ease-out) both;
-}
-
-@keyframes page-out {
-  to {
-    opacity: 0;
-  }
 }
 
 @keyframes page-in {
@@ -90,6 +85,17 @@
     opacity: 0;
     translate: 0 var(--space-3);
   }
+}
+
+/* The header gets its own snapshot, drawn above the animating content. Snapshots can't capture
+   its backdrop blur, so a solid background goes under it instead. */
+.header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 1;
+  background: var(--color-bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
