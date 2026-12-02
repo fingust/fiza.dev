@@ -5,6 +5,7 @@ import { useHiddenOnResize } from '@/shared/hooks/useHiddenOnResize';
 import { Container } from '@/shared/ui/atoms/Container';
 import { IconButton } from '@/shared/ui/atoms/IconButton';
 import { IconSwap } from '@/shared/ui/atoms/IconSwap';
+import { Tooltip } from '@/shared/ui/atoms/Tooltip';
 import { NavList, type NavListLink } from '@/shared/ui/molecules/NavList';
 import styles from './MobileMenu.module.css';
 
@@ -22,6 +23,8 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+
+  const label = isOpen ? 'Close menu' : 'Open menu';
 
   const close = () => setIsOpen(false);
 
@@ -50,15 +53,17 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
       onKeyDown={onKeyDown}
       onBlur={onBlur}
     >
-      <IconButton
-        ref={buttonRef}
-        label={isOpen ? 'Close menu' : 'Open menu'}
-        aria-expanded={isOpen}
-        aria-controls={panelId}
-        onClick={() => setIsOpen((wasOpen) => !wasOpen)}
-      >
-        <IconSwap first={<Menu />} second={<X />} isSwapped={isOpen} />
-      </IconButton>
+      <Tooltip content={label}>
+        <IconButton
+          ref={buttonRef}
+          label={label}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={() => setIsOpen((wasOpen) => !wasOpen)}
+        >
+          <IconSwap first={<Menu />} second={<X />} isSwapped={isOpen} />
+        </IconButton>
+      </Tooltip>
 
       <nav id={panelId} aria-label="Main" className={styles.panel} hidden={!isOpen}>
         <Container>
