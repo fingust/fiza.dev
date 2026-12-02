@@ -1,5 +1,12 @@
 import { Menu, X } from 'lucide-react';
-import { type FocusEvent, type KeyboardEvent, useId, useRef, useState } from 'react';
+import {
+  type FocusEvent,
+  type KeyboardEvent,
+  startTransition,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 import { useClickOutside } from '@/shared/hooks/useClickOutside';
 import { useHiddenOnResize } from '@/shared/hooks/useHiddenOnResize';
 import { Container } from '@/shared/ui/atoms/Container';
@@ -67,7 +74,8 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
 
       <nav id={panelId} aria-label="Main" className={styles.panel} hidden={!isOpen}>
         <Container>
-          <NavList links={links} direction="column" onNavigate={close} />
+          {/* Close in the same transition as the navigation, so both animate as one update. */}
+          <NavList links={links} direction="column" onNavigate={() => startTransition(close)} />
         </Container>
       </nav>
     </div>
