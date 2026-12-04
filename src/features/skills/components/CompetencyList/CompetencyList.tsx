@@ -1,9 +1,8 @@
 import { Check } from 'lucide-react';
-import { competencies } from '../../data/skills';
 import styles from './CompetencyList.module.css';
 
 /** Professional competencies as a check-marked list, in two columns on wider screens. */
-export function CompetencyList() {
+export function CompetencyList({ competencies }: { competencies: string[] }) {
   return (
     <ul className={styles.list}>
       {competencies.map((competency) => (

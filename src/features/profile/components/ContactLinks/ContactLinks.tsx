@@ -6,7 +6,6 @@ import { ButtonLink } from '@/shared/ui/atoms/ButtonLink';
 import { IconButton } from '@/shared/ui/atoms/IconButton';
 import { IconSwap } from '@/shared/ui/atoms/IconSwap';
 import { Tooltip } from '@/shared/ui/atoms/Tooltip';
-import { profile } from '../../data/profile';
 import styles from './ContactLinks.module.css';
 
 /** How long the copy result stays on the button before it resets. */
@@ -19,8 +18,13 @@ const RESULT_LABELS: Record<CopyResult, string> = {
   failed: 'Copy failed',
 };
 
+interface ContactLinksProps {
+  email: string;
+  linkedinUrl: string;
+}
+
 /** Ways to get in touch, as buttons. */
-export function ContactLinks() {
+export function ContactLinks({ email, linkedinUrl }: ContactLinksProps) {
   // The result is kept after the button resets, so the icon doesn't change while fading out.
   const [result, setResult] = useState<CopyResult>('copied');
   const [isShowingResult, setIsShowingResult] = useState(false);
@@ -39,7 +43,7 @@ export function ContactLinks() {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      await navigator.clipboard.writeText(email);
       showResult('copied');
     } catch {
       showResult('failed');
@@ -51,9 +55,9 @@ export function ContactLinks() {
   return (
     <div className={styles.links}>
       <span className={styles.email}>
-        <ButtonLink to={`mailto:${profile.email}`} variant="secondary">
+        <ButtonLink to={`mailto:${email}`} variant="secondary">
           <Mail aria-hidden="true" />
-          {profile.email}
+          {email}
         </ButtonLink>
 
         <Tooltip content={copyLabel} closeOnPress={false}>
@@ -67,7 +71,7 @@ export function ContactLinks() {
         </Tooltip>
       </span>
 
-      <ButtonLink to={profile.linkedinUrl} variant="secondary">
+      <ButtonLink to={linkedinUrl} variant="secondary">
         <LinkedInIcon />
         LinkedIn
       </ButtonLink>
