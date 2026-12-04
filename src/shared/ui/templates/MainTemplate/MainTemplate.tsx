@@ -33,7 +33,7 @@ export function MainTemplate({ brand, links, owner, mainRef, children }: MainTem
         </ViewTransition>
       </main>
 
-      <SiteFooter owner={owner} />
+      <SiteFooter owner={owner} className={styles.footer} />
     </>
   );
 }

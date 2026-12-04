@@ -60,23 +60,26 @@
 
 /*
  * Page transition for the template's <ViewTransition name="page">: the new content fades in while
- * rising slightly. The old content is hidden at once; the page has already scrolled to the top, so
- * its snapshot would show in the wrong place.
+ * rising slightly, and the footer moves with it. The old snapshots are hidden at once; the page has
+ * already scrolled to the top, so they would show in the wrong place.
  */
 
 /* The browser's default cross-fade off for the rest; it would stretch the content and ghost
    the footer. */
 ::view-transition-group(page),
+::view-transition-group(site-footer),
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
 }
 
-::view-transition-old(page) {
+::view-transition-old(page),
+::view-transition-old(site-footer) {
   display: none;
 }
 
-::view-transition-new(page) {
+::view-transition-new(page),
+::view-transition-new(site-footer) {
   animation: page-in var(--duration-normal) var(--ease-out) both;
 }
 
@@ -96,6 +99,11 @@
 ::view-transition-group(site-header) {
   z-index: 1;
   background: var(--color-bg);
+}
+
+/* The footer is outside the page content, so it gets its own snapshot to animate. */
+.footer {
+  view-transition-name: site-footer;
 }
 
 @media (prefers-reduced-motion: reduce) {
