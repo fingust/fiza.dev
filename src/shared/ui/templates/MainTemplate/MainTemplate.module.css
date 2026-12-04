@@ -41,7 +41,7 @@
 .main::before {
   z-index: -1;
   background-image: radial-gradient(
-    color-mix(in srgb, var(--color-text-muted) 35%, transparent) 1.5px,
+    color-mix(in srgb, var(--color-text-muted) 20%, transparent) 1.5px,
     transparent 1.5px
   );
   background-size: 1.5rem 1.5rem;
