@@ -89,6 +89,17 @@
     transition: none !important;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Page changes jump instead: the scroll to the top happens while the view transition runs. */
+  html:active-view-transition {
+    scroll-behavior: auto;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
