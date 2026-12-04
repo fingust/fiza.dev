@@ -3,15 +3,16 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { announce } from '@react-aria/live-announcer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { profile } from '../../data/profile';
 import { ContactLinks } from './ContactLinks';
+
+const EMAIL = 'jane@example.com';
 
 vi.mock('@react-aria/live-announcer', () => ({ announce: vi.fn<(message: string) => void>() }));
 
 function renderContactLinks() {
   render(
     <MemoryRouter>
-      <ContactLinks />
+      <ContactLinks email={EMAIL} linkedinUrl="https://linkedin.com/in/jane" />
     </MemoryRouter>,
   );
 }
@@ -28,7 +29,7 @@ describe('ContactLinks', () => {
 
     await user.click(screen.getByRole('button', { name: 'Copy email' }));
 
-    await expect(navigator.clipboard.readText()).resolves.toBe(profile.email);
+    await expect(navigator.clipboard.readText()).resolves.toBe(EMAIL);
     expect(await screen.findByRole('button', { name: 'Email copied' })).toBeInTheDocument();
     expect(announce).toHaveBeenCalledWith('Email copied');
   });

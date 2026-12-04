@@ -32,6 +32,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Aliases: `@/` → `src/`, `@public/` → `public/`.
 - Styling: CSS Modules plus design tokens in `src/shared/styles/tokens.css`. Avoid the React `style` prop (the CSP blocks inline styles in prerendered HTML).
 - Cascade layers (declared in `global.css`): `reset`, then `base` for global and shared default styles (element styles, page rhythm). Component CSS Modules stay unlayered, so they always override both.
+- Feature components receive their data as props. Features own the data and how to get it (static data, fetch functions,...); routes decide when to load it (in a `loader` or `clientLoader`) and pass it in. Components stay reusable and easy to test with any data.
 - Components don't set outer margins; the parent layout spaces them (centring with `margin-inline: auto` is fine).
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`. Brand logos lucide doesn't ship live in `shared/icons`, with lucide's `size` and `color` props.
 - Accessible widgets (tooltips, dialogs etc.): use `react-aria-components` rather than building them by hand.

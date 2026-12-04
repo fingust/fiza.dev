@@ -6,6 +6,9 @@ export default function Home() {
   return (
     <Container>
       <Hero
+        name={profile.name}
+        title={profile.title}
+        location={profile.location}
         actions={
           <>
             <ButtonLink to="/cv">Read CV</ButtonLink>
@@ -23,12 +26,12 @@ export default function Home() {
 
       <section>
         <h2>Highlights</h2>
-        <HighlightList />
+        <HighlightList highlights={profile.highlights} />
       </section>
 
       <section>
         <h2>Contact</h2>
-        <ContactLinks />
+        <ContactLinks email={profile.email} linkedinUrl={profile.linkedinUrl} />
       </section>
     </Container>
   );

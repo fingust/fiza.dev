@@ -1,12 +1,12 @@
 import { LabelledList } from '@/shared/ui/molecules/LabelledList';
 import { TagList } from '@/shared/ui/molecules/TagList';
-import { skillGroups } from '../../data/skills';
+import type { SkillGroup } from '../../types';
 
 /** Technical skills: one row per group, its label beside its tags. */
-export function SkillGroupList() {
+export function SkillGroupList({ groups }: { groups: SkillGroup[] }) {
   return (
     <LabelledList
-      items={skillGroups.map((group) => ({
+      items={groups.map((group) => ({
         label: group.label,
         content: <TagList items={group.items} />,
       }))}
