@@ -1,7 +1,25 @@
 import type { Project } from '../types';
 
-/** */
-export const projects: Project[] = [
+/** Projects of my own, with public source code. */
+export const personalProjects: Project[] = [
+  {
+    slug: 'personal-website',
+    title: 'Personal Website',
+    tech: ['React', 'TypeScript', 'React Router', 'Vite', 'Vitest', 'Docker', 'Claude Code'],
+    summary:
+      'Designed and built this website: a multi-page React app, prerendered to static HTML and served by nginx in Docker.',
+    contributions: [
+      'Structured the code by feature and Atomic Design, with import boundaries enforced by linting.',
+      'Built a responsive, accessible UI: focus management, reduced motion support, and light and dark themes.',
+      'Set up prerendering, a strict Content Security Policy and security headers.',
+      'Used Claude Code for implementation, while owning the architecture and reviewing every change.',
+    ],
+    sourceUrl: 'https://github.com/fingust/fiza.dev',
+  },
+];
+
+/** Client and employer projects. */
+export const clientProjects: Project[] = [
   {
     slug: 'course-enrollment-platform',
     title: 'Course Enrollment Platform',
