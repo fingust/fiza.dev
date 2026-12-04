@@ -1,3 +1,5 @@
+import { GitHubIcon } from '@/shared/icons';
+import { ButtonLink } from '@/shared/ui/atoms/ButtonLink';
 import { Card } from '@/shared/ui/atoms/Card';
 import { TagList } from '@/shared/ui/molecules/TagList';
 import type { Project } from '../../types';
@@ -20,6 +22,15 @@ export function ProjectCard({ project }: { project: Project }) {
           <li key={contribution}>{contribution}</li>
         ))}
       </ul>
+
+      {project.sourceUrl && (
+        <p>
+          <ButtonLink to={project.sourceUrl} variant="secondary">
+            <GitHubIcon />
+            Source code
+          </ButtonLink>
+        </p>
+      )}
     </Card>
   );
 }

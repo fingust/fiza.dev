@@ -7,4 +7,6 @@ export interface Project {
   tech: string[];
   summary: string;
   contributions: string[];
+  /** Link to the project's public source code on GitHub. */
+  sourceUrl?: string;
 }
