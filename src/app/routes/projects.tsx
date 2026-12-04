@@ -1,5 +1,5 @@
 import { pageMeta, profile } from '@/features/profile';
-import { ProjectList, projects } from '@/features/projects';
+import { clientProjects, personalProjects, ProjectSection } from '@/features/projects';
 import { Container } from '@/shared/ui/atoms/Container';
 import type { Route } from './+types/projects';
 
@@ -13,7 +13,14 @@ export default function Projects() {
   return (
     <Container>
       <h1>Projects</h1>
-      <ProjectList projects={projects} />
+
+      <ProjectSection title="Personal work" projects={personalProjects} />
+
+      <ProjectSection
+        title="Professional work"
+        note="Built while employed at software companies, for their clients and internal teams. Names and code are under NDA, so these describe the type of project and my part in it."
+        projects={clientProjects}
+      />
     </Container>
   );
 }

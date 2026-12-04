@@ -1,3 +1,3 @@
-export { ProjectList } from './components/ProjectList';
-export { projects } from './data/projects';
+export { ProjectSection } from './components/ProjectSection';
+export { clientProjects, personalProjects } from './data/projects';
 export type { Project } from './types';

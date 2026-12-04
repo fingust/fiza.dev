@@ -1,0 +1,4 @@
+/* Sets the note apart from the cards below it. */
+.note {
+  margin-block-end: var(--space-6);
+}

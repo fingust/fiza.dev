@@ -9,7 +9,7 @@ import styles from './ProjectCard.module.css';
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Card as="article" id={project.slug} className={styles.card}>
-      <h2 className={styles.title}>{project.title}</h2>
+      <h3 className={styles.title}>{project.title}</h3>
 
       {project.context && <p className={styles.meta}>{project.context}</p>}
 
