@@ -33,7 +33,8 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Styling: CSS Modules plus design tokens in `src/shared/styles/tokens.css`. Avoid the React `style` prop (the CSP blocks inline styles in prerendered HTML).
 - Cascade layers (declared in `global.css`): `reset`, then `base` for global and shared default styles (element styles, page rhythm). Component CSS Modules stay unlayered, so they always override both.
 - Components don't set outer margins; the parent layout spaces them (centring with `margin-inline: auto` is fine).
-- Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`.
+- Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`. Brand logos lucide doesn't ship live in `shared/icons`, with lucide's `size` and `color` props.
+- Accessible widgets (tooltips, dialogs etc.): use `react-aria-components` rather than building them by hand.
 - Comments describe the general rule; don't name specific pages, routes or features' uses as examples.
 - Add abstractions and dependencies when a real second use appears, not in advance.
 - Boolean state is named `isX` / `hasX` (e.g. `isOpen`).
@@ -46,6 +47,9 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - **CSP:** `scripts/generate-csp.ts` runs in the `buildEnd` hook and allows exactly the build's inline scripts by hash. New external origins (fonts, analytics, embeds, APIs), inline styles or HTML changes after the build need policy updates. Check the browser console under `npm run preview`.
 - **Dependencies:** `isbot` must stay in `dependencies`. React Router's build re-adds it and runs `npm install` otherwise.
 - **Route types** come from React Router typegen: `import type { Route } from './+types/<route>'` (generated into `.react-router/types/`, git-ignored). `dev` regenerates them automatically; otherwise run `npm run typecheck`.
+- **Page transitions:** `MainTemplate` wraps the page in React's `<ViewTransition>`, which animates only updates made inside a React transition. React Router already runs navigations inside a transition. Any other state change that should animate with a navigation (e.g. closing a menu) must use `startTransition` too, or it's applied on its own before the animation starts.
+- **Transitions on load:** `theme-init.js` sets `data-preload` and `root.tsx` removes it after hydration; until then CSS transitions are off, so state corrected after hydration doesn't animate. New transitions need no extra guard.
+- **Smooth scrolling** is on for `html` but off during view transitions (`:active-view-transition`), so in-page links glide while page changes jump straight to the top. Don't move `scroll-behavior` elsewhere without keeping that override.
 - **Vitest** runs without the React Router Vite plugin (`plugins: process.env.VITEST ? [] : [reactRouter()]`).
 - **nginx:** `add_header` in a `location` drops server-level headers, so every location includes `security-headers.conf`. HSTS belongs on the TLS-terminating reverse proxy, not here.
 
