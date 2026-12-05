@@ -1,6 +1,8 @@
 .link {
-  position: relative;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
@@ -13,11 +15,22 @@
   color: var(--color-text);
 }
 
-.link::after {
+/* Matches the label's size rather than the default icon size. */
+.icon svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* The underline sits under the label, so it matches the text however wide the link is. */
+.label {
+  position: relative;
+}
+
+.label::after {
   content: '';
   position: absolute;
-  inset-inline: var(--space-3);
-  bottom: 2px;
+  inset-inline: 0;
+  bottom: calc(-1 * var(--space-2) + 2px);
   height: 2px;
   border-radius: 2px;
   background: var(--gradient-accent);
@@ -26,7 +39,7 @@
   transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.link:hover::after {
+.link:hover .label::after {
   transform: scaleX(0.35);
 }
 
@@ -35,7 +48,7 @@
   color: var(--color-text);
 }
 
-.active::after,
-.active:hover::after {
+.active .label::after,
+.active:hover .label::after {
   transform: scaleX(1);
 }

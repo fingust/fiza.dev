@@ -8,3 +8,7 @@
 .column {
   flex-direction: column;
 }
+
+.column a {
+  display: flex;
+}
