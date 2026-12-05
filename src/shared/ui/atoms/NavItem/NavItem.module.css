@@ -11,10 +11,6 @@
   transition: color var(--duration-fast) ease;
 }
 
-.link:hover {
-  color: var(--color-text);
-}
-
 /* Matches the label's size rather than the default icon size. */
 .icon svg {
   width: 1.1em;
@@ -39,12 +35,17 @@
   transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.link:hover .label::after {
-  transform: scaleX(0.35);
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text);
+  }
+
+  .link:hover .label::after {
+    transform: scaleX(0.35);
+  }
 }
 
-.active,
-.active:hover {
+.active {
   color: var(--color-text);
 }
 

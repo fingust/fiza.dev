@@ -69,8 +69,10 @@
     text-decoration-thickness: 1px;
   }
 
-  a:hover {
-    color: var(--color-primary-hover);
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-primary-hover);
+    }
   }
 
   :focus-visible {

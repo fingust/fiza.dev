@@ -35,6 +35,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Feature components receive their data as props. Features own the data and how to get it (static data, fetch functions,...); routes decide when to load it (in a `loader` or `clientLoader`) and pass it in. Components stay reusable and easy to test with any data.
 - Components don't set outer margins; the parent layout spaces them (centring with `margin-inline: auto` is fine).
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`. Brand logos lucide doesn't ship live in `shared/icons`, with lucide's `size` and `color` props.
+- Hover styles go inside `@media (hover: hover)`; on touch screens a tap would otherwise leave them stuck on.
 - Accessible widgets (tooltips, dialogs etc.): use `react-aria-components` rather than building them by hand.
 - Comments describe the general rule; don't name specific pages, routes or features' uses as examples.
 - Add abstractions and dependencies when a real second use appears, not in advance.
