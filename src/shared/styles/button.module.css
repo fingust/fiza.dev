@@ -25,9 +25,11 @@
   color: var(--color-on-primary);
 }
 
-.primary:hover {
-  background: var(--color-primary-hover);
-  color: var(--color-on-primary);
+@media (hover: hover) {
+  .primary:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-on-primary);
+  }
 }
 
 .secondary {
@@ -36,9 +38,11 @@
   color: var(--color-text);
 }
 
-.secondary:hover {
-  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border));
-  color: var(--color-primary);
+@media (hover: hover) {
+  .secondary:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border));
+    color: var(--color-primary);
+  }
 }
 
 /* Square button holding only an icon; the icon is muted until hovered. */
