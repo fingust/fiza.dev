@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
+import { FileText, FolderGit2, House } from 'lucide-react';
 import { Outlet, useLocation } from 'react-router';
 import { profile } from '@/features/profile';
 import type { NavListLink } from '@/shared/ui/molecules/NavList';
 import { MainTemplate } from '@/shared/ui/templates/MainTemplate';
 
 const navLinks: NavListLink[] = [
-  { to: '/', label: 'Home' },
-  { to: '/cv', label: 'CV' },
-  { to: '/projects', label: 'Projects' },
+  { to: '/', label: 'Home', icon: <House /> },
+  { to: '/cv', label: 'CV', icon: <FileText /> },
+  { to: '/projects', label: 'Projects', icon: <FolderGit2 /> },
 ];
 
 /** Layout route: renders every page inside the main template. */
