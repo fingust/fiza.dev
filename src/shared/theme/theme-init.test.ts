@@ -3,9 +3,8 @@ import themeInitScript from '@public/theme-init.js?raw';
 import { THEME_STORAGE_KEY } from './theme-store';
 
 /**
- * public/theme-init.js is copied as-is (not bundled), so it can't import
- * THEME_STORAGE_KEY. These tests run the real script and fail if its storage
- * key ever drifts from the one the theme store uses.
+ * These tests run the real script. public/theme-init.js is copied as-is (not bundled), so it
+ * can't import THEME_STORAGE_KEY; using the constant here also catches the key drifting.
  */
 function runThemeInit() {
   new Function(themeInitScript)();
@@ -24,6 +23,7 @@ describe('theme-init.js', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.preload;
   });
 
   it('applies the theme saved under THEME_STORAGE_KEY', () => {
@@ -42,6 +42,15 @@ describe('theme-init.js', () => {
     runThemeInit();
 
     expect(appliedTheme()).toBe('light');
+  });
+
+  it('ignores an unknown saved value and follows the system setting', () => {
+    mockSystemPrefersDark(true);
+    localStorage.setItem(THEME_STORAGE_KEY, 'blue');
+
+    runThemeInit();
+
+    expect(appliedTheme()).toBe('dark');
   });
 
   it.each([
@@ -64,5 +73,13 @@ describe('theme-init.js', () => {
     runThemeInit();
 
     expect(appliedTheme()).toBe('light');
+  });
+
+  it('turns transitions off until the app has hydrated', () => {
+    mockSystemPrefersDark(false);
+
+    runThemeInit();
+
+    expect(document.documentElement).toHaveAttribute('data-preload');
   });
 });
