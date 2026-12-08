@@ -31,10 +31,14 @@ export function getServerSnapshot(): Theme {
 export function toggleTheme() {
   const next: Theme = getSnapshot() === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
+  saveTheme(next);
+  listeners.forEach((listener) => listener());
+}
+
+function saveTheme(theme: Theme) {
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, next);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     // Storage can be unavailable (private mode); the toggle still works for this visit.
   }
-  listeners.forEach((listener) => listener());
 }
