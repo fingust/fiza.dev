@@ -8,8 +8,12 @@ import type { Route } from './+types/root';
 // Default for every page; a page's own `meta` export replaces it entirely.
 export const meta: Route.MetaFunction = () => pageMeta({ description: profile.siteDescription });
 
+interface LayoutProps {
+  children: ReactNode;
+}
+
 /** HTML document shell for every page. React Router picks it up by the `Layout` export name. */
-export function Layout({ children }: { children: ReactNode }) {
+export function Layout({ children }: LayoutProps) {
   return (
     // theme-init.js adds data-theme to <html> before React loads, so it won't match
     // the build-time HTML. `suppressHydrationWarning` tells React this mismatch is expected.

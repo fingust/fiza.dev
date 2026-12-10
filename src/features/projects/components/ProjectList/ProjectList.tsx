@@ -2,8 +2,12 @@ import type { Project } from '../../types';
 import { ProjectCard } from '../ProjectCard';
 import styles from './ProjectList.module.css';
 
+interface ProjectListProps {
+  projects: Project[];
+}
+
 /** Project cards: one column on narrow screens, two side by side on wide ones. */
-export function ProjectList({ projects }: { projects: Project[] }) {
+export function ProjectList({ projects }: ProjectListProps) {
   return (
     <ul className={styles.list}>
       {projects.map((project) => (

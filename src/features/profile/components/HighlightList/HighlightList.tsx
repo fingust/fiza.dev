@@ -2,8 +2,12 @@ import { Card } from '@/shared/ui/atoms/Card';
 import type { Highlight } from '../../types';
 import styles from './HighlightList.module.css';
 
+interface HighlightListProps {
+  highlights: Highlight[];
+}
+
 /** Key facts from the profile as a row of cards; stacks on narrow screens. */
-export function HighlightList({ highlights }: { highlights: Highlight[] }) {
+export function HighlightList({ highlights }: HighlightListProps) {
   return (
     <ul className={styles.list}>
       {highlights.map((highlight) => (
