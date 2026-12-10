@@ -39,6 +39,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Accessible widgets (tooltips, dialogs etc.): use `react-aria-components` rather than building them by hand.
 - Comments describe the general rule; don't name specific pages, routes or features' uses as examples.
 - Add abstractions and dependencies when a real second use appears, not in advance.
+- Props are a named `NameProps` interface above the component, not an inline type.
 - Boolean state is named `isX` / `hasX` (e.g. `isOpen`).
 - Tests: Vitest + Testing Library next to the code. Generic browser state (`localStorage`) is reset in `src/test/setup.ts`; feature-specific state is reset in that feature's tests. Avoid change-detector tests that only repeat config values.
 

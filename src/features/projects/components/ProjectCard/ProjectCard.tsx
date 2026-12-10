@@ -5,8 +5,12 @@ import { TagList } from '@/shared/ui/molecules/TagList';
 import type { Project } from '../../types';
 import styles from './ProjectCard.module.css';
 
+interface ProjectCardProps {
+  project: Project;
+}
+
 /** A project's title, context, summary, technologies and contributions. */
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card as="article" id={project.slug} className={styles.card}>
       <h3 className={styles.title}>{project.title}</h3>
