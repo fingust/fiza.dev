@@ -7,7 +7,7 @@
     "dev": "react-router dev",
     "build": "react-router typegen && tsc -b && react-router build",
     "typecheck": "react-router typegen && tsc -b",
-    "preview": "docker compose up -d --build",
+    "preview": "RESTART=no docker compose up -d --build",
     "preview:stop": "docker compose down",
     "lint": "oxlint",
     "test": "vitest run",
