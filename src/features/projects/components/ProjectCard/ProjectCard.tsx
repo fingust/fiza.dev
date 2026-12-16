@@ -13,9 +13,10 @@ interface ProjectCardProps {
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Card as="article" id={project.slug} className={styles.card}>
-      <h3 className={styles.title}>{project.title}</h3>
-
-      {project.context && <p className={styles.meta}>{project.context}</p>}
+      <header className={styles.header}>
+        <h3 className={styles.title}>{project.title}</h3>
+        {project.context && <p className={styles.meta}>{project.context}</p>}
+      </header>
 
       <p>{project.summary}</p>
 
