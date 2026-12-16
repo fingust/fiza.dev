@@ -14,6 +14,9 @@ build
 .react-router
 *.local
 
+# Server-specific Docker Compose settings
+compose.override.yaml
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
