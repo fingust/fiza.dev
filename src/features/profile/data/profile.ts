@@ -7,6 +7,7 @@ export const profile: Profile = {
   location: 'Maribor, Slovenia',
   email: 'contact@fiza.dev',
   linkedinUrl: 'https://linkedin.com/in/zan-fingust',
+  siteUrl: 'https://fiza.dev',
   siteDescription:
     'Software engineer focused on maintainable, scalable web applications. CV and selected projects.',
   professionalSummary:
