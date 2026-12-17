@@ -1,6 +1,7 @@
 import { pageMeta, profile } from '@/features/profile';
 import { clientProjects, personalProjects, ProjectSection } from '@/features/projects';
 import { Container } from '@/shared/ui/atoms/Container';
+import { PageHeader } from '@/shared/ui/molecules/PageHeader';
 import type { Route } from './+types/projects';
 
 export const meta: Route.MetaFunction = () =>
@@ -12,7 +13,7 @@ export const meta: Route.MetaFunction = () =>
 export default function Projects() {
   return (
     <Container>
-      <h1>Projects</h1>
+      <PageHeader title="Projects" />
 
       <ProjectSection title="Personal work" projects={personalProjects} />
 
