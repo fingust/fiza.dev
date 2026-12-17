@@ -15,6 +15,8 @@ export interface Profile {
   location: string;
   email: string;
   linkedinUrl: string;
+  /** Public origin without a trailing slash; link previews need absolute URLs. */
+  siteUrl: string;
   /** Default description for search results and link previews. Keep under 150 characters. */
   siteDescription: string;
   professionalSummary: string;
