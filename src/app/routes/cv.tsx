@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { ExperienceEntry, education, jobs } from '@/features/experience';
 import { pageMeta, profile } from '@/features/profile';
 import {
@@ -8,8 +9,10 @@ import {
   SoftSkillList,
   softSkills,
 } from '@/features/skills';
+import { ButtonLink } from '@/shared/ui/atoms/ButtonLink';
 import { Container } from '@/shared/ui/atoms/Container';
 import { LabelledList } from '@/shared/ui/molecules/LabelledList';
+import { PageHeader } from '@/shared/ui/molecules/PageHeader';
 import { Timeline } from '@/shared/ui/molecules/Timeline';
 import type { Route } from './+types/cv';
 
@@ -22,7 +25,15 @@ export const meta: Route.MetaFunction = () =>
 export default function Cv() {
   return (
     <Container>
-      <h1>CV</h1>
+      <PageHeader
+        title="CV"
+        actions={
+          <ButtonLink to="/zan-fingust-cv.pdf" reloadDocument download>
+            <Download aria-hidden="true" />
+            Download PDF
+          </ButtonLink>
+        }
+      />
 
       <section>
         <h2>Profile</h2>
