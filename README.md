@@ -2,6 +2,8 @@
 
 Personal CV and portfolio website. Every page is prerendered to static HTML at build time and served by nginx; there is no server-side code at runtime.
 
+Live at [fiza.dev](https://fiza.dev).
+
 ## Tech stack
 
 - React, TypeScript, Vite, React Router (framework mode)
