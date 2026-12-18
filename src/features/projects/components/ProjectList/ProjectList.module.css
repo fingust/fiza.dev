@@ -1,9 +1,19 @@
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
   gap: var(--space-5);
   padding: 0;
   list-style: none;
+}
+
+@media (width >= 60rem) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* A card left alone on the last row takes the full width. */
+  .item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* The grid gap spaces the cards. */

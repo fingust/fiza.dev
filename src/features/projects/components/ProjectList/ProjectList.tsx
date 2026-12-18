@@ -6,7 +6,7 @@ interface ProjectListProps {
   projects: Project[];
 }
 
-/** Project cards: one column on narrow screens, two side by side on wide ones. */
+/** Project cards: one column on narrow screens, two side by side on wide ones; a lone last card spans both. */
 export function ProjectList({ projects }: ProjectListProps) {
   return (
     <ul className={styles.list}>
