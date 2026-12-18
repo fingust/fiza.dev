@@ -78,7 +78,7 @@ export const clientProjects: Project[] = [
     summary:
       'Internal dashboard used daily by every employee, with separate tools for admins. Maintained between client projects.',
     contributions: [
-      'Upgraded Angular 14 to 15 and 16 to 22, adopting standalone components and signals and cleaning up the codebase.',
+      'Upgraded Angular 14 → 15, then 16 → 22, adopting standalone components and signals and cleaning up the codebase.',
       'Migrated tests from Karma to Vitest, upgraded Storybook from 6 to 10 and cut CI memory usage.',
       'Built employee and admin features and fixed bugs.',
       'Replaced an unreliable export library with custom PDF and Excel exports behind a simple component API.',
