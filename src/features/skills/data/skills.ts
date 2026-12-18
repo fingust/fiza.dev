@@ -25,7 +25,7 @@ export const skillGroups: SkillGroup[] = [
       'CI/CD',
       'Web Accessibility (WCAG)',
       'Atomic Design',
-      'agile development (Scrum)',
+      'Agile Development',
     ],
   },
 ];
