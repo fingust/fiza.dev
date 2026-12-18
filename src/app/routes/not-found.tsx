@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { pageMeta } from '@/features/profile';
 import { Container } from '@/shared/ui/atoms/Container';
+import { Stack } from '@/shared/ui/atoms/Stack';
 import { PageHeader } from '@/shared/ui/molecules/PageHeader';
 import type { Route } from './+types/not-found';
 
@@ -13,10 +14,12 @@ export const meta: Route.MetaFunction = () => [
 export default function NotFound() {
   return (
     <Container>
-      <PageHeader title="Page not found" />
-      <p>
-        The page you are looking for doesn’t exist. <Link to="/">Back to home</Link>
-      </p>
+      <Stack>
+        <PageHeader title="Page not found" />
+        <p>
+          The page you are looking for doesn’t exist. <Link to="/">Back to home</Link>
+        </p>
+      </Stack>
     </Container>
   );
 }

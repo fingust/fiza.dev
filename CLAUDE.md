@@ -31,9 +31,10 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - `index.ts` files exist only per component folder and at module boundaries (features, `theme`, `icons`). No layer-level barrels (`atoms/index.ts`, `molecules/index.ts` etc.); import from the component folder, e.g. `@/shared/ui/molecules/ThemeToggle`.
 - Aliases: `@/` → `src/`, `@public/` → `public/`.
 - Styling: CSS Modules plus design tokens in `src/shared/styles/tokens.css`. Avoid the React `style` prop (the CSP blocks inline styles in prerendered HTML).
-- Cascade layers (declared in `global.css`): `reset`, then `base` for global and shared default styles (element styles, page rhythm). Component CSS Modules stay unlayered, so they always override both.
+- Cascade layers (declared in `global.css`): `reset`, then `base` for global and shared default styles (element styles, text rhythm inside page content). Component CSS Modules stay unlayered, so they always override both.
 - Feature components receive their data as props. Features own the data and how to get it (static data, fetch functions,...); routes decide when to load it (in a `loader` or `clientLoader`) and pass it in. Components stay reusable and easy to test with any data.
 - Components don't set outer margins; the parent layout spaces them (centring with `margin-inline: auto` is fine).
+- Pages wrap their top-level blocks in `Stack` (inside `Container`), which spaces them with `gap`. Don't space page blocks with selectors that guess at the markup (`section + section`, `header:has(...)`).
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`. Brand logos lucide doesn't ship live in `shared/icons`, with lucide's `size` and `color` props.
 - Hover styles go inside `@media (hover: hover)`; on touch screens a tap would otherwise leave them stuck on.
 - Accessible widgets (tooltips, dialogs etc.): use `react-aria-components` rather than building them by hand.
