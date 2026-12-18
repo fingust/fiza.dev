@@ -34,8 +34,18 @@
     text-wrap: balance;
   }
 
+  /* Page titles get a subtle gradient fill. The padding stops letters' descenders and accents being cut off. */
   h1 {
+    width: fit-content;
+    padding-block: 0.15em;
     font-size: var(--text-3xl);
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--color-primary) 70%, var(--color-text)),
+      var(--color-primary)
+    );
+    background-clip: text;
+    color: transparent;
   }
 
   h2 {

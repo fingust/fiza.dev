@@ -115,19 +115,6 @@
 
 /* Default styles for text inside page content, in the base layer so component styles override them. */
 @layer base {
-  /* Page titles get a subtle gradient fill. The padding stops letters' descenders and accents being cut off. */
-  .main h1 {
-    width: fit-content;
-    padding-block: 0.15em;
-    background: linear-gradient(
-      120deg,
-      color-mix(in srgb, var(--color-primary) 70%, var(--color-text)),
-      var(--color-primary)
-    );
-    background-clip: text;
-    color: transparent;
-  }
-
   .main h2 {
     margin-block-end: var(--space-4);
   }
