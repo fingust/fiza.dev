@@ -35,6 +35,7 @@ Import boundaries are enforced by Oxlint: `shared` imports nothing above it, fea
 - Feature components receive their data as props. Features own the data and how to get it (static data, fetch functions,...); routes decide when to load it (in a `loader` or `clientLoader`) and pass it in. Components stay reusable and easy to test with any data.
 - Components don't set outer margins; the parent layout spaces them (centring with `margin-inline: auto` is fine).
 - Pages wrap their top-level blocks in `Stack` (inside `Container`), which spaces them with `gap`. Don't space page blocks with selectors that guess at the markup (`section + section`, `header:has(...)`).
+- Text in page content (`p`, `li`, `dd`) has a capped line length for readability. Components that use lists for layout (grids, timelines) opt out with `max-width: none` on their items.
 - Icons: `lucide-react`; defaults (size, stroke) come from `IconProvider`. Brand logos lucide doesn't ship live in `shared/icons`, with lucide's `size` and `color` props.
 - Hover styles go inside `@media (hover: hover)`; on touch screens a tap would otherwise leave them stuck on.
 - Accessible widgets (tooltips, dialogs etc.): use `react-aria-components` rather than building them by hand.
