@@ -23,7 +23,7 @@ export const clientProjects: Project[] = [
   {
     slug: 'course-enrollment-platform',
     title: 'Course Enrollment Platform',
-    tech: ['Next.js', 'TypeScript', 'Motion', 'Storybook', 'Vitest'],
+    tech: ['Next.js', 'TypeScript', 'Motion', 'Storybook', 'Vitest', 'Claude Code'],
     summary:
       'A platform where people browse courses and enroll, and companies enroll their employees.',
     contributions: [
@@ -74,7 +74,7 @@ export const clientProjects: Project[] = [
   {
     slug: 'hr-dashboard',
     title: 'HR Dashboard',
-    tech: ['Angular', 'TypeScript', 'Storybook', 'Vitest'],
+    tech: ['Angular', 'TypeScript', 'Storybook', 'Vitest', 'Claude Code'],
     summary:
       'Internal dashboard used daily by every employee, with separate tools for admins. Maintained between client projects.',
     contributions: [
